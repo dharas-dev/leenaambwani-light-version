@@ -1,0 +1,115 @@
+@use "tokens" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6em;
+  font-weight: 400;
+  color: var(--body);
+  background: #fff;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, h5, p, figure, blockquote, address, dl { margin: 0; }
+address { font-style: normal; }
+a { color: inherit; text-decoration: none; transition: all .3s ease; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+
+h1, h2, h3, h4, h5 { position: relative; font-family: var(--font-head); color: var(--body); letter-spacing: 0; }
+h1 { font-size: 72px; line-height: 82px; font-weight: 600; }
+h2 { font-size: 44px; line-height: 1.2em; font-weight: 600; }
+h3 { font-size: 24px; line-height: 1.25em; font-weight: 600; }
+h4 { font-size: 22px; font-weight: 600; }
+@include down($bp-lg) { h1 { font-size: 52px; line-height: 62px; } h2 { font-size: 36px; } }
+@include down($bp-sm) { h1 { font-size: 38px; line-height: 48px; } h2 { font-size: 30px; } h3 { font-size: 22px; } }
+
+.auto-container { position: relative; width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 15px; }
+.icon { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -.125em; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: 1rem; top: -5rem; z-index: 2000; padding: .8rem 1.2rem;
+  background: var(--main); color: #fff; font-weight: 700;
+  &:focus { top: 0; }
+}
+
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+.slider-one :focus-visible, .services-two :focus-visible, .testimonial-one :focus-visible,
+.fluid-one .left-column :focus-visible, .main-footer :focus-visible, .header-top :focus-visible,
+.offcanvas :focus-visible, .search-popup :focus-visible, .cta-one :focus-visible,
+.main-header.is-top :focus-visible { outline-color: #fff; }
+.main-header .header-upper :focus-visible { outline-color: var(--main); }
+main:focus { outline: none; }
+::selection { background: var(--navy); color: #fff; }
+
+.d-flex-between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+
+// ---------- Section title ----------
+.sec-title { position: relative; z-index: 2; margin-bottom: 35px; }
+.sec-title_title {
+  position: relative; display: inline-block; padding: 7px 18px;
+  font-weight: 600; font-size: 16px; letter-spacing: .5px; text-transform: uppercase;
+  color: var(--main); border: 1px dashed var(--main);
+}
+.sec-title_heading { margin-top: 15px; color: var(--ink); text-transform: capitalize; span { opacity: .55; } }
+.sec-title_text { margin-top: 20px; font-size: 18px; line-height: 28px; color: var(--body); }
+.sec-title.light {
+  .sec-title_title { color: #fff; border-color: #fff; }
+  .sec-title_heading, .sec-title_text { color: #fff; }
+}
+.sec-title.centered { text-align: center; }
+
+// ---------- Button (circle sweep + text slide) ----------
+.theme-btn { cursor: pointer; display: inline-block; transition: all .3s ease; }
+.btn-style-one {
+  position: relative; display: inline-block; overflow: hidden; text-align: center;
+  padding: 21px 28px; border-radius: 0;
+  font-family: var(--font-body); font-weight: 500; font-size: 18px; line-height: 1.5; text-transform: capitalize;
+  color: #fff; background: var(--main);
+  &::before {
+    content: ""; position: absolute; z-index: 1; width: 200%; height: 200%; top: -200%; left: 50%;
+    transform: translateX(-50%); border-radius: 50%; background: var(--ink);
+    transition: top 800ms ease;
+  }
+  &:hover::before, &:focus-visible::before { top: -40%; }
+  .btn-wrap { position: relative; z-index: 2; float: left; display: inline-block; overflow: hidden; }
+  .text-one { position: relative; display: block; transition: transform .3s ease; }
+  .text-two { position: absolute; top: 100%; left: 0; display: block; white-space: nowrap; transition: all .3s ease; }
+  &:hover .text-one, &:focus-visible .text-one { transform: translateY(-150%); }
+  &:hover .text-two, &:focus-visible .text-two { top: 50%; transform: translateY(-50%); }
+  .icon { font-size: .8em; }
+}
+@include down($bp-sm) { .btn-style-one { font-size: 16px; padding: 17px 22px; } }
+
+// ---------- Reveal animations (WOW / title-anim equivalents) ----------
+.js [data-anim] { opacity: 0; transition: opacity 1s ease var(--d, 0s), transform 1s ease var(--d, 0s); }
+.js [data-anim="fadeInUp"] { transform: translateY(50px); }
+.js [data-anim="fadeInLeft"] { transform: translateX(-60px); }
+.js [data-anim].is-in { opacity: 1; transform: none; }
+
+.js .title-anim { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+.js .title-anim.is-in { opacity: 1; transform: none; }
+
+.js .skewElem { opacity: 0; transform: translateY(70px) skewY(6deg); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .1, 1); transform-origin: left top; }
+.js .skewElem.is-in { opacity: 1; transform: none; }
+
+@keyframes icon-bounce { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-8px); } 50% { transform: translateY(0); } 75% { transform: translateY(-4px); } }
+@keyframes ripple { 0% { transform: translate(-50%, -50%) scale(1); opacity: .6; } 100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js [data-anim], .js .title-anim, .js .skewElem { opacity: 1 !important; transform: none !important; }
+}

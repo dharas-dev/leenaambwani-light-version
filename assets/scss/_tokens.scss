@@ -1,0 +1,40 @@
+// ---------- Design tokens ----------
+// Brand colours supplied by the client
+$navy: #002b6b;      // Royal Navy  (theme "color-two")
+$crimson: #c42323;   // Seal Crimson (theme "main-color")
+
+$crimson-dark: #8f1515;
+$navy-900: #001f4d;
+$navy-950: #00183f;
+$ink: #141414;
+$body: #4f4f4f;
+$muted: #6b6b6b;      // 5.3:1 on white
+$silver: #a6a6a6;     // on navy: 5.4:1
+$light: #ebe6e6;
+$accent-on-navy: #ff9c9c; // crimson text variant that passes contrast on navy
+
+:root {
+  --main: #{$crimson};
+  --main-dark: #{$crimson-dark};
+  --navy: #{$navy};
+  --navy-900: #{$navy-900};
+  --navy-950: #{$navy-950};
+  --ink: #{$ink};
+  --body: #{$body};
+  --muted: #{$muted};
+  --silver: #{$silver};
+  --light: #{$light};
+  --accent-on-navy: #{$accent-on-navy};
+  --font-head: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --container: 1320px;
+  --ease: ease;
+}
+
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+@mixin up($bp) { @media (min-width: $bp) { @content; } }
+@mixin down($bp) { @media (max-width: $bp - 1px) { @content; } }
